@@ -240,4 +240,3 @@ h2 { margin: 10px 0 0; font-size: 22px; letter-spacing: -.04em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
-
