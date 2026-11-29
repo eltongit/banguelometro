@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e1218" />
+    <meta name="description" content="Acompanhe o giro da semana no Banguelômetro: de segunda no modo econômico à sexta no limite." />
+    <title>Banguelômetro — o giro da semana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Banguelômetro, início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none"><path d="M7 25a13 13 0 1 1 22 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="m18 19 7-8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="19" r="2.5" fill="currentColor"/></svg>
+          </span>
+          <span>BANGUELÔMETRO<span class="brand-dot">.</span></span>
+        </a>
+        <div class="week-chip"><span class="chip-dot"></span><span id="week-status">SEMANA EM ANDAMENTO</span></div>
+      </header>
+
+      <section class="dashboard" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span> O GIRO DA SEMANA</p>
+          <h1 id="page-title">Como está o<br /><span>expediente?</span></h1>
+          <p class="intro-copy">Um medidor nada científico com IA Desenarativa e linguagem sobrenatural do quanto o expediente está perdendo para consultas, missões pessoais e postes pegando fogo por ai.</p>
+          <div class="today-card">
+            <div class="today-icon" aria-hidden="true" id="today-icon">◷</div>
+            <div>
+              <p class="today-label">HOJE É</p>
+              <p class="today-name" id="today-name">—</p>
+            </div>
+            <span class="today-date" id="today-date">—</span>
+          </div>
+          <p class="mood-line" id="mood-line">Calculando o giro da semana…</p>
+        </div>
+
+        <div class="gauge-card" id="gauge-card" aria-label="Velocímetro do Banguelômetro">
+          <div class="gauge-heading">
+            <div>
+              <p class="gauge-kicker" id="gauge-kicker">NÍVEL DA BANGUELINHA</p>
+              <p class="gauge-subtitle" id="gauge-subtitle">escala semanal de disposição</p>
+            </div>
+            <span class="live-label"><span></span> AO VIVO</span>
+          </div>
+
+          <div class="gauge-wrap">
+            <svg id="gauge" class="gauge" viewBox="0 0 400 300" role="img" aria-labelledby="gauge-title gauge-description">
+              <title id="gauge-title">Velocímetro do Banguelômetro</title>
+              <desc id="gauge-description">O ponteiro mostra o nível de banguela da semana.</desc>
+              <defs>
+                <filter id="needle-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <linearGradient id="arc-gradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#67b7ff"/><stop offset="55%" stop-color="#f0bd59"/><stop offset="100%" stop-color="#ff654f"/></linearGradient>
+              </defs>
+              <g id="gauge-arcs"></g>
+              <g id="gauge-ticks"></g>
+              <g id="gauge-labels"></g>
+              <g id="needle-group" class="needle-group">
+                <path id="needle-shadow" class="needle-shadow" d="M 200 205 L 200 205" />
+                <path id="needle" class="needle" d="M 200 205 L 200 205" />
+                <circle cx="200" cy="205" r="12" class="needle-cap-outer" />
+                <circle cx="200" cy="205" r="5" class="needle-cap-inner" />
+              </g>
+              <text x="200" y="247" class="gauge-unit" text-anchor="middle">RPM DO EXPEDIENTE</text>
+            </svg>
+            <div class="gauge-readout" aria-live="polite">
+              <span id="gauge-value">--</span><span class="percent">%</span>
+            </div>
+          </div>
+
+          <div class="gauge-foot">
+            <span id="gauge-caption">SEGUNDA: AQUECENDO O MOTOR</span>
+            <span>0 <i></i> 100</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="ai-limit-overlay" id="ai-limit-overlay" role="alert" aria-live="assertive" aria-labelledby="ai-limit-message" hidden>
+        <div class="ai-limit-card">
+          <p class="ai-limit-kicker">ALERTA DA CENTRAL DE BANGUELA</p>
+          <h2 class="ai-limit-message" id="ai-limit-message">A IA degenerativa de linguagem sobrenatural também jogou na banguela e atingiu o limite diário.</h2>
+          <p class="ai-limit-house">Agora, as respostas são por conta da casa!</p>
+          <p class="ai-limit-arrival">Clique em fechar e o velocímetro já vem na sequência medindo a banguelagem.</p>
+          <button class="ai-limit-dismiss" id="ai-limit-dismiss" type="button">FECHAR · LIBERAR VELOCÍMETRO</button>
+        </div>
+      </section>
+
+      <section class="impact-overlay" id="impact-overlay" role="dialog" aria-modal="true" aria-labelledby="impact-title" aria-describedby="impact-task" hidden>
+        <div class="impact-card" id="impact-card">
+          <button class="impact-dismiss" id="impact-dismiss" type="button" aria-label="Fechar resultado da medição">FECHAR ×</button>
+          <p class="impact-kicker" id="impact-kicker">FUGA DO EXPEDIENTE</p>
+          <h2 class="impact-title" id="impact-title">Quem escapou do trabalho?</h2>
+          <p class="impact-task" id="impact-task"></p>
+          <div class="impact-gauge-wrap">
+            <svg class="impact-gauge" viewBox="0 0 400 300" role="img" aria-labelledby="impact-gauge-title impact-gauge-description">
+              <title id="impact-gauge-title">Medição individual do Banguelômetro</title>
+              <desc id="impact-gauge-description">Aguarda a próxima missão.</desc>
+              <g id="impact-gauge-arcs"></g>
+              <g id="impact-gauge-ticks"></g>
+              <g id="impact-gauge-labels"></g>
+              <g id="impact-needle-group" class="needle-group">
+                <path id="impact-needle-shadow" class="needle-shadow" d="M 200 205 L 200 205" />
+                <path id="impact-needle" class="needle" d="M 200 205 L 200 205" />
+                <circle cx="200" cy="205" r="12" class="needle-cap-outer" />
+                <circle cx="200" cy="205" r="5" class="needle-cap-inner" />
+              </g>
+              <text x="200" y="247" class="gauge-unit" text-anchor="middle">RPM DE BANGUELA</text>
+            </svg>
+            <div class="impact-readout" aria-live="polite"><span id="impact-gauge-value">00</span><span class="percent">%</span></div>
+          </div>
+          <p class="impact-verdict" id="impact-verdict"></p>
+        </div>
+      </section>
+
+      <section class="calculator-section" aria-labelledby="calculator-title">
+        <div class="section-heading calculator-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> AGORA É PESSOAL</p>
+            <h2 id="calculator-title">Calculadora do Banguelômetro</h2>
+          </div>
+          <p class="week-note">Digite o nome e a missão.<br />Veja se escapou do expediente.</p>
+        </div>
+
+        <div class="calculator-grid">
+          <form class="calculator-form" id="measurement-form">
+            <label class="field-label" for="person-name">Quem está sendo medido?</label>
+            <input id="person-name" name="person" type="text" maxlength="40" placeholder="Ex.: Vini DBA ou DBREHDMI+" autocomplete="off" required />
+
+            <label class="field-label" for="task-description">O que ele vai fazer?</label>
+            <textarea id="task-description" name="task" rows="3" maxlength="180" placeholder="Ex.: Levar o pet pra dar banho." required></textarea>
+
+            <div class="form-bottom">
+              <span class="form-hint">Consulta, missão pessoal ou rolê fora do trabalho? O giro sobe.</span>
+              <button class="measure-button" type="submit"><span aria-hidden="true">◉</span> MEDIR BANGUELA</button>
+            </div>
+          </form>
+
+          <aside class="measurement-result" id="measurement-result" aria-live="polite" aria-atomic="true">
+            <div class="result-topline"><span class="result-light"></span><span id="result-state">PRONTO PARA MEDIR</span></div>
+            <p class="result-level" id="result-level">O veredito aparece aqui</p>
+            <p class="result-description" id="result-description">Ponha uma missão na roda e veja onde o ponteiro vai parar.</p>
+            <p class="person-comparison" id="person-comparison"></p>
+          </aside>
+        </div>
+
+        <p class="classifier-status" id="classifier-status" role="status" aria-live="polite"></p>
+        <div class="scoring-guide" aria-label="Como funciona a classificação">
+          <p class="guide-title">NOSSA RÉGUA DA RESENHA</p>
+          <div class="guide-levels">
+            <div class="guide-item low"><span>BAIXO</span><small>trabalho, prazo, reunião</small></div>
+            <div class="guide-item medium"><span>MÉDIO</span><small>frase ambígua ou missão misturada</small></div>
+            <div class="guide-item high"><span>ALTO</span><small>consulta, compromisso pessoal, rolê</small></div>
+          </div>
+          <p class="guide-note">Missão pessoal fora do expediente joga o ponteiro para o vermelho; tarefa de trabalho mantém o giro baixo. Se a frase não deixar claro, fica no meio.</p>
+        </div>
+
+        <div class="people-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> PLACAR DA GALERA</p>
+            <h3>Quem já passou no dinamômetro</h3>
+          </div>
+          <button class="clear-history" id="clear-history" type="button" hidden>APAGAR HISTÓRICO</button>
+        </div>
+        <div class="people-board" id="people-board" aria-live="polite">
+          <p class="empty-board">As medições feitas neste navegador aparecem aqui.</p>
+        </div>
+        <p class="storage-note">O histórico fica salvo só neste navegador. Por enquanto, cada aparelho tem seu próprio placar.</p>
+      </section>
+
+      <section class="week-section" aria-labelledby="week-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> A PROGRESSÃO</p>
+            <h2 id="week-title">A semana no conta-giros</h2>
+          </div>
+          <p class="week-note">A cada dia, um pouco mais perto<br />da faixa vermelha.</p>
+        </div>
+        <div class="week-track" id="week-track" aria-label="Nível de banguela por dia da semana"></div>
+      </section>
+
+      <footer class="footer">
+        <span>FEITO NA RESENHA, SEM BASE CIENTÍFICA.</span>
+        <span>ACELERANDO ATÉ SEXTA <span class="footer-spark">✳</span></span>
+      </footer>
+    </main>
+    <script src="./config.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
